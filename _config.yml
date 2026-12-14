@@ -29,10 +29,10 @@ description: >-                        # used by seo meta and the atom feed
  Techno Tim Home - Documentation and More
 
 # fill in the protocol & hostname for your site, e.g., 'https://username.github.io'
-url: 'https://technotim.com'
+url: 'https://danbuxton.github.io/dan-buxton.github.io'
 
 github:
-  username: timothystewart6             # change to your github username
+  username: danbuxton             # change to your github username
 twitter:
   username: technotimlive            # change to your twitter username
 patreon:
@@ -52,12 +52,12 @@ tiktok:
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  name: Techno Tim
+  name: Dan Buxton
   # email: example@doamin.com             # change to your email address
   links:
     # The first element serves as the copyright owner's link
     - https://l.technotim.com/twitter      # change to your twitter homepage
-    # - https://github.com/username       # change to your github homepage
+    # - https://github.com/danbuxton       # change to your github homepage
     # Uncomment below to add more social links
     # - https://www.facebook.com/username
     # - https://www.linkedin.com/in/username
@@ -69,7 +69,7 @@ social:
 # Web Analytics Settings
 analytics:
   google:
-    id: 'G-NZ5V7DM8F5'          # Fill with your Google Analytics ID
+    id: ''          # Fill with your Google Analytics ID
   goatcounter:
     id: # fill in your GoatCounter ID
 
@@ -111,7 +111,7 @@ comments:
     issue_term:   # < url | pathname | title | ...>
   # Giscus options › https://giscus.app
   giscus:
-    repo: timothystewart6/techno-tim.github.io
+    repo: danbuxton/danbuxton.github.io
     repo_id: MDEwOlJlcG9zaXRvcnkyNTQ3ODQ3Nzk
     category: Comments
     category_id: DIC_kwDODy-1C84CSN7z
