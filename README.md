@@ -1,27 +1,10 @@
-# YouTube Videos
+# My documentation portfolio
+Forked from [Techno Tim](https://github.com/timothystewart6) and contains documentation for their YouTube videos [https://www.youtube.com/technotimlive](https://l.technotim.com/subscribe)
 
-Here you will find all the documentation for my YouTube videos on my channel [https://www.youtube.com/technotimlive](https://l.technotim.com/subscribe)
+## How to setup and run
 
-## Don't forget to ⭐ this repo and fork it! 👆
-
-## Documentation has moved here 👉 [The new documentation site](https://l.technotim.com/docs)
-
-## Credits
-
-Created by TechnoTim with 💛
-
-► YouTube <https://l.technotim.com/subscribe>
-
-► Patreon <https://l.technotim.com/patreon>
-
-► Twitch <https://l.technotim.com/twitch>
-
-► Twitter  <https://l.technotim.com/twitter>
-
-► Discord <https://l.technotim.com/discord>
-
-► Instagram <https://l.technotim.com/instagram>
-
-► Facebook <https://l.technotim.com/facebook>
-
-► GitHub <https://l.technotim.com/github>
+Using GitHub Actions:
+1. Fork it
+2. Either:
+   - Set the GITHUB_TOKEN secret in [repo settings](settings/secrets/actions/new?secret_name=GITHUB_TOKEN)
+   - Enable "Read and write permissions" for [Workflow Actions](settings/actions#:~:text=Workflow%20permissions)
