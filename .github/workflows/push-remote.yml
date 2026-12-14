@@ -1,13 +1,14 @@
 name: 'push-remote'
 
 on:
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - .gitignore
-      - README.md
-      - LICENSE
+  # push:
+  #   branches:
+  #     - master
+  #   paths-ignore:
+  #     - .gitignore
+  #     - README.md
+  #     - LICENSE
+  workflow_dispatch:
 
 jobs:
   push:
