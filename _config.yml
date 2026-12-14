@@ -21,12 +21,12 @@ timezone: Europe/London
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: Techno Tim                          # the main title
+title: Dan Buxton                          # the main title
 
 tagline: Engineer. Builder. Creator. From Code to Cloud   # it will display as the sub-title
 
 description: >-                        # used by seo meta and the atom feed
- Techno Tim Home - Documentation and More
+ Dan Buxton - Documentation and More
 
 # fill in the protocol & hostname for your site, e.g., 'https://username.github.io'
 url: 'https://danbuxton.github.io'
@@ -34,19 +34,20 @@ url: 'https://danbuxton.github.io'
 github:
   username: danbuxton             # change to your github username
 twitter:
-  username: technotimlive            # change to your twitter username
+  username: robdan99            # change to your twitter username
 patreon:
   username: technotim
 twitch:
-  username: technotim
+  username: robdan99
 instagram:
-  username: techno.tim
+  username: danjbuxton
 facebook:
   username: TechnoTimLive
 discord:
+  username: robdan99
   invitelink: akMB4HJpvF
 youtube:
-  channelid: UCOk-gHyjcWZNj3Br4oxwh0A
+  channelid: robdan99
 tiktok:
   username: '@technotim'
 social:
