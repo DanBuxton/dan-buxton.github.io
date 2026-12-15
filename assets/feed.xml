@@ -23,7 +23,8 @@ permalink: /feed.xml
   <logo>{{ site.baseurl }}/assets/img/favicons/favicon-96x96.png</logo>
 
 {% assign notes_pages = site.pages | where: "include_in_feed", true %}
-{% assign feed_entries = site.posts | concat: notes_pages | sort: "date" | reverse %}
+{% assign personal_posts = site.posts | where_exp: "post", "post.documentation_archive != true" %}
+{% assign feed_entries = personal_posts | concat: notes_pages | sort: "date" | reverse %}
 {% for post in feed_entries %}
   {% assign post_absolute_url = post.url | absolute_url %}
   <entry>
@@ -38,7 +39,7 @@ permalink: /feed.xml
     <id>{{ post_absolute_url }}</id>
     <content type="text/html" src="{{ post_absolute_url }}" />
     <author>
-      <name>{{ post.author | default: site.social.name }}</name>
+      <name>{{ site.data.authors[post.author].name | default: site.social.name }}</name>
     </author>
 
   {% if post.categories %}

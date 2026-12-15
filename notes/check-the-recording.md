@@ -5,8 +5,11 @@ title: Check that a recording contains data, not just markers
 permalink: /notes/check-the-recording/
 date: 2026-12-14 00:00:00 +0000
 description: A quick dry-run check for recordings that combine signals and event logs.
+author: dan_buxton
 include_in_feed: true
 ---
+
+By [Dan Buxton]({{ '/about/' | relative_url }}).
 
 When recording data from several sources, seeing all the expected streams listed is a good start. It doesn't tell you whether those streams actually wrote samples to disk.
 
