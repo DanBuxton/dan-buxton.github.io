@@ -12,4 +12,6 @@ I'm Dan Buxton, an Academic Associate in Computer Science and a PhD researcher a
 - **[Research]({{ '/research/' | relative_url }}):** multimodal sensing and game-based interaction, with links to published work.
 - **[Notes]({{ '/notes/' | relative_url }}):** short, practical write-ups about what worked and what I'd do differently.
 
+- **[Documentation]({{ '/documentation/' | relative_url }}):** the searchable archive of Techno Tim’s original guides.
+
 You can find my public code on [GitHub](https://github.com/DanBuxton) and my academic details on my [NTU staff profile](https://www.ntu.ac.uk/staff-profiles/science-technology/dan-buxton).
