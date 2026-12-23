@@ -1,0 +1,7 @@
+{%- assign documentation_base = site.documentation_source_url | strip -%}
+{%- assign documentation_last = documentation_base | slice: -1, 1 -%}
+{%- if documentation_last == '/' -%}
+  {%- assign documentation_length = documentation_base | size | minus: 1 -%}
+  {%- assign documentation_base = documentation_base | slice: 0, documentation_length -%}
+{%- endif -%}
+{{- documentation_base | append: include.path -}}

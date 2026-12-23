@@ -20,4 +20,4 @@ Outside work, I use my homelab to try out ideas for networking, storage and self
 
 ## Site credits
 
-This site was adapted from [Techno Tim's documentation site](https://github.com/timothystewart6/techno-tim.github.io) and uses the [Chirpy Jekyll theme](https://github.com/cotes2020/jekyll-theme-chirpy). [Documentation]({{ '/documentation/' | relative_url }}) archives the original guides with their author credited. [Techno Tim’s site](https://docs.technotim.com/) remains the source for updates.
+This site was adapted from [Techno Tim's documentation site](https://github.com/timothystewart6/techno-tim.github.io) and uses the [Chirpy Jekyll theme](https://github.com/cotes2020/jekyll-theme-chirpy). [Documentation]({{ '/documentation/' | relative_url }}) archives the original guides with their author credited. [Techno Tim’s site]({% include original-documentation-url.html path="/" %}) remains the source for updates.

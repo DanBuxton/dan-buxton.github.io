@@ -60,6 +60,8 @@ main() {
   JEKYLL_ENV=production bundle exec jekyll b \
     -d "$SITE_DIR$_baseurl" -c "$_config"
 
+  bundle exec ruby tools/check-documentation-links.rb "$SITE_DIR$_baseurl" "$_config"
+
   # test
   # this causes tons of false positives when checking HTML
   # might be good for the template, but not good for real world sites

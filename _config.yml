@@ -31,6 +31,10 @@ description: >-                        # used by seo meta and the atom feed
 # fill in the protocol & hostname for your site, e.g., 'https://username.github.io'
 url: 'https://danbuxton.github.io'
 
+# Original source for archived documentation. Change only this value if the
+# upstream site moves; per-guide links are derived from the preserved post paths.
+documentation_source_url: 'https://docs.technotim.com'
+
 github:
   username: DanBuxton
 
