@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting a SAS HBA that does not appear in Proxmox"
 date: 2026-12-23 10:00:00 +0000
-categories: [Homelab, Storage]
+categories: [homelab, Storage]
 tags: [proxmox, truenas, pcie, hba, zfs, storage]
 description: Working through PCIe enumeration, driver attachment and disk discovery as separate checks.
 ---
