@@ -12,7 +12,7 @@ raise 'Missing documentation_source_url' unless source.match?(%r{^https?://[^/]+
 read = ->(path) { Nokogiri::HTML(File.read(File.join(output, path))) }
 archive = read.call('documentation/index.html')
 entries = archive.css('a[data-archived-guide]')
-expected_count = Dir.glob('_posts/techno-tim/*.md').length
+expected_count = Dir.glob('_posts/*.md').length
 raise "Expected #{expected_count} archived guides, found #{entries.length}" unless entries.length == expected_count
 seen = []
 entries.each do |entry|
@@ -46,6 +46,9 @@ raise "Expected #{expected_personal} personal posts, found #{personal_entries.le
 feed = Nokogiri::XML(File.read(File.join(output, 'feed.xml')))
 namespace = { 'atom' => 'http://www.w3.org/2005/Atom' }
 feed_entries = feed.xpath('//atom:entry', namespace)
+raise 'Archived guides leaked into the personal feed' if feed_entries.any? do |entry|
+  seen.any? { |guide_url| entry.at_xpath('atom:id', namespace).text.end_with?(guide_url) }
+end
 personal_entries.each do |entry|
   path = entry['href'][%r{/posts/[^/]+/$}]
   raise "Invalid personal post path: #{entry['href']}" unless path

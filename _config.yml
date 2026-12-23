@@ -124,10 +124,7 @@ defaults:
       # DO NOT modify the following parameter unless you are confident enough
       # to update the code of all other post links in this project.
       permalink: /posts/:title/
-  - scope:
-      path: _posts/techno-tim
-      type: posts
-    values:
+      # Inherited guides live at their original paths; personal posts override these defaults.
       author: techno_tim
       documentation_archive: true
       # The original post and header images are hosted on Techno Tim’s CDN.
@@ -138,6 +135,7 @@ defaults:
     values:
       author: dan_buxton
       documentation_archive: false
+      media_subpath: ""
   - scope:
       path: _drafts
     values:

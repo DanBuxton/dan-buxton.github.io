@@ -25,7 +25,7 @@ In the video I walk through the actual hardware and the models I'm running. Here
 
 My original approach was pretty straightforward. I'd start a model server, point an application at it, and use it until I needed something different. That works fine when you've got one machine and one model. It gets harder when you have several services with different strengths and different requirements.
 
-I started experimenting with routing in my earlier post on [automatic local AI model routing with NVIDIA Switchyard]({% post_url techno-tim/2026-10-05-switchyard-local-ai-routing %}). I wanted a faster model to handle ordinary coding work and a more capable one to take over when the work got difficult. Since then I've moved the main platform over to [vLLM Semantic Router](https://github.com/vllm-project/semantic-router). Switchyard was useful for those earlier experiments, but it isn't the router I'm running now.
+I started experimenting with routing in my earlier post on [automatic local AI model routing with NVIDIA Switchyard]({% post_url 2026-10-05-switchyard-local-ai-routing %}). I wanted a faster model to handle ordinary coding work and a more capable one to take over when the work got difficult. Since then I've moved the main platform over to [vLLM Semantic Router](https://github.com/vllm-project/semantic-router). Switchyard was useful for those earlier experiments, but it isn't the router I'm running now.
 
 The new goal is broader than choosing between two language models. I also have services for speech, vision, and retrieving information from documents and repositories. I want applications to have a consistent way to reach them without having to know which GPU is involved.
 
@@ -46,7 +46,7 @@ Most of the platform runs on one Linux server I call `ai-01`. It's built around 
 
 That RTX 2000 Ada row is actually several services. It hosts `nvidia/Nemotron-3-Embed-1B-BF16` for text embeddings, `vllm-sr/Vela-2.0-0.3B` for decisions, and smaller Nemotron models for reranking and visual embeddings. Each service has its own job and runtime. One GPU doesn't have to mean one model.
 
-I'm also using TrueNAS to store my model library and the data behind some of these services. I don't want a complete copy of every large model on every machine. I've written separately about [caching NFS files locally with FS-Cache]({% post_url techno-tim/2026-10-16-cache-nfs-files-locally-with-linux-fs-cache-and-cachefiles %}), which helps with repeated model reads from that central storage.
+I'm also using TrueNAS to store my model library and the data behind some of these services. I don't want a complete copy of every large model on every machine. I've written separately about [caching NFS files locally with FS-Cache]({% post_url 2026-10-16-cache-nfs-files-locally-with-linux-fs-cache-and-cachefiles %}), which helps with repeated model reads from that central storage.
 
 I still have two GX10 machines running DeepSeek V4 Flash. They're useful for separate experiments and serving workloads, but they aren't currently automatic fallback targets for this Semantic Router configuration. I want to keep that distinction clear because there's a difference between having a model available somewhere on the network and having it qualified as a route for an agent request.
 

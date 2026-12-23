@@ -8,7 +8,13 @@ Change `documentation_source_url` in `_config.yml` if the original documentation
 
 ## Adding personal posts
 
-Place new articles in `_posts/dan-buxton/`, using the Jekyll filename format `YYYY-MM-DD-post-title.md`. They will inherit Dan Buxton as the author, appear in Notes, search and the personal RSS feed. Keep inherited documentation in `_posts/techno-tim/`.
+Place new articles in `_posts/dan-buxton/`, using the Jekyll filename format `YYYY-MM-DD-post-title.md`. They will inherit Dan Buxton as the author, appear in Notes, search and the personal RSS feed. Keep inherited documentation directly in `_posts/` at the original upstream filenames.
+
+## Updating the inherited guides
+
+The upstream Markdown files stay directly in `_posts/`, unchanged, so updates can be imported without moving or rewriting them. New root-level guides automatically inherit Techno Tim's author credit, archive status and original image CDN. The `_posts/dan-buxton/` override keeps personal articles separate, including their own image paths.
+
+For a guide-only update, fetch [the original repository](https://github.com/timothystewart6/techno-tim.github.io), start a review branch, and restore only the root-level Markdown files from the desired upstream commit (for example, `git restore --source=<upstream-commit> -- ':(glob)_posts/*.md'`). Review the additions, changes and removals before committing, and check the build and original source links. This leaves personal posts and site configuration untouched. Use a pull request rather than directly updating the publishing branch.
 
 ## Preview locally
 
