@@ -4,7 +4,7 @@ icon: fas fa-book-open
 order: 4
 ---
 
-This archive contains guides originally written by **Techno Tim (Timothy Stewart)**. Use the site search to find a topic, or browse by year below. For updates, check [Techno Tim’s original documentation]({% include original-documentation-url.html path="/" %}). [Dan’s own write-ups]({{ '/notes/' | relative_url }}) are listed separately.
+This archive contains guides originally written by **Techno Tim**. Use the site search to find a topic, or browse by year below. For updates, check [Techno Tim’s original documentation]({% include original-documentation-url.html path="/" %}). [Dan’s own write-ups]({{ '/notes/' | relative_url }}) are listed separately.
 
 {% assign archive = site.posts | where: 'documentation_archive', true | group_by_exp: 'post', "post.date | date: '%Y'" %}
 {% for year in archive %}

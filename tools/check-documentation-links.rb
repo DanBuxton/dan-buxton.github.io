@@ -25,6 +25,8 @@ entries.each do |entry|
   guide = read.call(path.delete_prefix('/') + 'index.html')
   original = guide.at_css('a[data-original-guide]')
   raise "Incorrect guide original URL: #{path}" unless original && original['href'] == expected_url
+  author = guide.at_css('meta[name="author"]')
+  raise "Incorrect archive author: #{path}" unless author && author['content'] == 'Techno Tim'
   seen << entry['href']
 end
 raise 'Duplicate guide links' unless seen.uniq.length == expected_count
@@ -36,3 +38,23 @@ raise 'Archive banner on personal note' if note.at_css('a[data-original-guide]')
 search = JSON.parse(File.read(File.join(output, 'assets/js/data/search.json')))
 raise 'Archived guides missing from search' unless (seen - search.map { |entry| entry['url'] }).empty?
 puts "Verified #{seen.length} archived guides and their original URLs."
+
+notes = read.call('notes/index.html')
+personal_entries = notes.css('a[data-personal-post]')
+expected_personal = Dir.glob('_posts/dan-buxton/*.md').length
+raise "Expected #{expected_personal} personal posts, found #{personal_entries.length}" unless personal_entries.length == expected_personal
+feed = Nokogiri::XML(File.read(File.join(output, 'feed.xml')))
+namespace = { 'atom' => 'http://www.w3.org/2005/Atom' }
+feed_entries = feed.xpath('//atom:entry', namespace)
+personal_entries.each do |entry|
+  path = entry['href'][%r{/posts/[^/]+/$}]
+  raise "Invalid personal post path: #{entry['href']}" unless path
+  article = read.call(path.delete_prefix('/') + 'index.html')
+  raise "Archive attribution on personal post: #{path}" if article.at_css('a[data-original-guide]')
+  author = article.at_css('meta[name="author"]')
+  raise "Incorrect personal author: #{path}" unless author && author['content'] == 'Dan Buxton'
+  raise "Personal post missing from search: #{path}" unless search.any? { |item| item['url'] == entry['href'] }
+  feed_entry = feed_entries.find { |item| item.at_xpath('atom:id', namespace).text.end_with?(entry['href']) }
+  raise "Personal post missing or incorrectly attributed in feed: #{path}" unless feed_entry && feed_entry.at_xpath('atom:author/atom:name', namespace).text == 'Dan Buxton'
+end
+puts "Verified #{personal_entries.length} personal posts in Notes, search and RSS."

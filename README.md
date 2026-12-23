@@ -6,6 +6,10 @@ Practical notes on software development, research and the homelab. Built with Je
 
 Change `documentation_source_url` in `_config.yml` if the original documentation moves to another domain or base path. Rebuild the site and the archive index, individual guide links and About page will use the new address. Links use the original `/posts/<slug>/` paths; if upstream also changes those paths, the individual mappings will need revisiting. The separate image CDN configuration stays unchanged.
 
+## Adding personal posts
+
+Place new articles in `_posts/dan-buxton/`, using the Jekyll filename format `YYYY-MM-DD-post-title.md`. They will inherit Dan Buxton as the author, appear in Notes, search and the personal RSS feed. Keep inherited documentation in `_posts/techno-tim/`.
+
 ## Preview locally
 
 With Ruby 3.3 and Bundler installed:

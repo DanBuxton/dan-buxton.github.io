@@ -133,6 +133,12 @@ defaults:
       # The original post and header images are hosted on Techno Tim’s CDN.
       media_subpath: https://images.technotim.com
   - scope:
+      path: _posts/dan-buxton
+      type: posts
+    values:
+      author: dan_buxton
+      documentation_archive: false
+  - scope:
       path: _drafts
     values:
       comments: false
