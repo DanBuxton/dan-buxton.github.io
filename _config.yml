@@ -31,6 +31,10 @@ description: >-                        # used by seo meta and the atom feed
 # fill in the protocol & hostname for your site, e.g., 'https://username.github.io'
 url: 'https://danbuxton.github.io'
 
+# Original source for archived documentation. Change only this value if the
+# upstream site moves; per-guide links are derived from the preserved post paths.
+documentation_source_url: 'https://docs.technotim.com'
+
 github:
   username: DanBuxton
 
@@ -120,6 +124,18 @@ defaults:
       # DO NOT modify the following parameter unless you are confident enough
       # to update the code of all other post links in this project.
       permalink: /posts/:title/
+      # Inherited guides live at their original paths; personal posts override these defaults.
+      author: techno_tim
+      documentation_archive: true
+      # The original post and header images are hosted on Techno Tim’s CDN.
+      media_subpath: https://images.technotim.com
+  - scope:
+      path: _posts/dan-buxton
+      type: posts
+    values:
+      author: dan_buxton
+      documentation_archive: false
+      media_subpath: ""
   - scope:
       path: _drafts
     values:
@@ -148,8 +164,6 @@ compress_html:
     envs: [development]
 
 exclude:
-  # Keep inherited Techno Tim posts in source, out of the personal site and feed.
-  - _posts
   - "*.gem"
   - "*.gemspec"
   - docs

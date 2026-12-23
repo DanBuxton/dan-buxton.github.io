@@ -2,7 +2,7 @@
 searchable: true
 title: About
 icon: fas fa-user
-order: 4
+order: 5
 ---
 
 I’m Dan Buxton, an Academic Associate in Computer Science and a PhD researcher at Nottingham Trent University. Before joining NTU, I studied software engineering at the University of Staffordshire and began teaching there.
@@ -20,4 +20,4 @@ Outside work, I use my homelab to try out ideas for networking, storage and self
 
 ## Site credits
 
-This site was adapted from [Techno Tim's documentation site](https://github.com/timothystewart6/techno-tim.github.io) and uses the [Chirpy Jekyll theme](https://github.com/cotes2020/jekyll-theme-chirpy). Techno Tim’s original tutorials are available on [his documentation site](https://docs.technotim.com/).
+This site was adapted from [Techno Tim's documentation site](https://github.com/timothystewart6/techno-tim.github.io) and uses the [Chirpy Jekyll theme](https://github.com/cotes2020/jekyll-theme-chirpy). [Documentation]({{ '/documentation/' | relative_url }}) archives the original guides with their author credited. [Techno Tim’s site]({% include original-documentation-url.html path="/" %}) remains the source for updates.
